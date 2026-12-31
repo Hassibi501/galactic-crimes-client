@@ -101,19 +101,19 @@ main > .content-form .cart-item {
 .product {
   display: flex;
   flex-direction: column;
-
   justify-content: space-between;
-  /*width: 30%;*/
   border: solid 1px #ccc;
-  padding: 5px;
+  padding: 14px;
   border-radius: 5px;
-  margin: 5px;
+  margin: 8px;
 }
+
 .product .photo {
   display: flex;
   justify-content: space-between;
   padding: 0 10px 10px 10px;
 }
+
 .product .photo > img {
   width: 33%;
   cursor: pointer;
@@ -170,6 +170,7 @@ main > .content-form .cart-item {
   max-width: min(420px, calc(100vw - 32px));
   pointer-events: none;
 }
+
 #errors > div {
   width: 100%;
   pointer-events: auto;
@@ -177,4 +178,128 @@ main > .content-form .cart-item {
 
 .alert {
   margin-bottom: 2px !important;
+}
+
+.stock-status {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.stock-status.in-stock {
+  color: #2e7d32;
+}
+
+.stock-status.out-of-stock {
+  color: #b71c1c;
+}
+
+.cart-item {
+  padding: 12px 0;
+}
+
+.cart-item-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qty-value {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.cart-line-total {
+  font-weight: 600;
+}
+
+.cart-stock-warning {
+  margin-top: 8px;
+  color: #b71c1c;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.cart-summary {
+  padding: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  max-width: 420px;
+}
+
+.cart-summary-row,
+.receipt-total-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.cart-summary-actions,
+.receipt-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.receipt-card {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 20px;
+  max-width: 760px;
+}
+
+.receipt-header,
+.order-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.receipt-totals {
+  border-top: 1px solid #ccc;
+  padding-top: 12px;
+  max-width: 360px;
+  margin-left: auto;
+}
+
+.receipt-grand-total {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-top: 8px;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 760px;
+}
+
+.order-card {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.order-meta {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.order-total {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.order-card-body {
+  margin-bottom: 10px;
+  font-size: 0.95rem;
 }

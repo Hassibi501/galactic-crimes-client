@@ -116,11 +116,7 @@ class UserService {
                 });
             })
             .catch(error => {
-                const data = {
-                    error: "Login failed."
-                };
-
-                templateBuilder.append("error", data, "errors");
+                throw error;
             });
     }
 

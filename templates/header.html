@@ -1,68 +1,28 @@
 {{#loggedin}}
 <div id="links">
-  <img src="./images/logo.svg" alt="Storefront logo" />
-  <a
-    href="#"
-    onclick="
-      event.preventDefault();
-      loadHome();
-    "
-    >Home</a
-  >
-  <a
-    href="#"
-    onclick="
-      event.preventDefault();
-      editProfile();
-    "
-    >Profile</a
-  >
-  <a
-    href="#"
-    onclick="
-      event.preventDefault();
-      showCart();
-    "
-    >View Cart</a
-  >
+  <img src="./images/logo.svg" alt="Storefront logo">
+  <a href="#" onclick="event.preventDefault(); loadHome();">Home</a>
+  <a href="#" onclick="event.preventDefault(); showOrders();">Orders</a>
+  <a href="#" onclick="event.preventDefault(); editProfile();">Profile</a>
+  <a href="#" onclick="event.preventDefault(); showCart();">Cart</a>
 </div>
 
 <div>
-  Welcome&nbsp;<span style="font-weight: bold">{{username}}</span
-  >&nbsp;|&nbsp;<a
-    href="#"
-    onclick="
-      event.preventDefault();
-      userService.logout();
-    "
-    >logout</a
-  >
+  Welcome&nbsp;<span style="font-weight: bold">{{username}}</span>&nbsp;|&nbsp;<a href="#"
+    onclick="event.preventDefault(); userService.logout();">Sign Out</a>
   <div class="cart" onclick="showCart()">
     <i class="fa-solid fa-cart-shopping"></i>
     <div id="cart-items">0</div>
   </div>
 </div>
-{{/loggedin}} {{#loggedout}}
+{{/loggedin}}
+{{#loggedout}}
 <div id="links">
-  <img src="./images/logo.svg" alt="Storefront logo" />
-  <a
-    href="#"
-    onclick="
-      event.preventDefault();
-      loadHome();
-    "
-    >Home</a
-  >
+  <img src="./images/logo.svg" alt="Storefront logo">
+  <a href="#" onclick="event.preventDefault(); loadHome();">Home</a>
 </div>
 
 <div>
-  <a
-    href="#"
-    onclick="
-      event.preventDefault();
-      showLoginForm();
-    "
-    >login</a
-  >
+  <a href="#" onclick="event.preventDefault(); showLoginForm();">Sign In</a>
 </div>
 {{/loggedout}}
