@@ -1,48 +1,55 @@
+let priceSearchTimer = null;
 
-function showLoginForm()
-{
+function showLoginForm() {
     templateBuilder.build('login-form', {}, 'login');
 }
 
-function hideModalForm()
-{
+function hideModalForm() {
     templateBuilder.clear('login');
 }
 
-function login()
-{
+function login() {
     const username = document.getElementById("username").value;
     const password = document.getElementById("password").value;
 
     userService.login(username, password);
-    hideModalForm()
+    hideModalForm();
 }
 
-function showImageDetailForm(product, imageUrl)
-{
+function showProductImage(productId) {
+    const product = productService.getProductById(productId);
+    if (!product) return;
+
+    showImageDetailForm(product.name, productService.resolveImageUrl(product.imageUrl));
+}
+
+function showImageDetailForm(product, imageUrl) {
     const imageDetail = {
         name: product,
         imageUrl: imageUrl
     };
 
-    templateBuilder.build('image-detail',imageDetail,'login')
+    templateBuilder.build('image-detail', imageDetail, 'login');
 }
 
-function loadHome()
-{
-    templateBuilder.build('home',{},'main')
+function loadHome() {
+    productService.resetFilters();
 
-    productService.search();
-    categoryService.getAllCategories(loadCategories);
+    return templateBuilder.build('home', {}, 'main')
+        .then(() => Promise.all([
+            categoryService.getAllCategories(loadCategories),
+            productService.search().then(products => {
+                loadSubcategories(products);
+                configurePriceSliders(products);
+            })
+        ]));
 }
 
-function editProfile()
-{
+function editProfile() {
     profileService.loadProfile();
 }
 
-function saveProfile()
-{
+function saveProfile() {
     const firstName = document.getElementById("firstName").value;
     const lastName = document.getElementById("lastName").value;
     const phone = document.getElementById("phone").value;
@@ -66,63 +73,79 @@ function saveProfile()
     profileService.updateProfile(profile);
 }
 
-function showCart()
-{
+function showCart() {
     cartService.loadCartPage();
 }
 
-function clearCart()
-{
+function clearCart() {
     cartService.clearCart();
-    cartService.loadCartPage();
 }
 
-function setCategory(control)
-{
+function setCategory(control) {
     productService.addCategoryFilter(control.value);
     productService.search();
-
 }
 
-function setSubcategory(control)
-{
+function setSubcategory(control) {
     productService.addSubcategoryFilter(control.value);
     productService.search();
-
 }
 
-function setMinPrice(control)
-{
-    // const slider = document.getElementById("min-price");
-    const label = document.getElementById("min-price-display")
-    label.innerText = control.value;
-
-    const value = control.value != 0 ? control.value : "";
-    productService.addMinPriceFilter(value)
-    productService.search();
-
+function schedulePriceSearch() {
+    clearTimeout(priceSearchTimer);
+    priceSearchTimer = setTimeout(() => {
+        productService.search();
+    }, 150);
 }
 
-function setMaxPrice(control)
-{
-    // const slider = document.getElementById("min-price");
-    const label = document.getElementById("max-price-display")
-    label.innerText = control.value;
+function setMinPrice(control) {
+    const maxSlider = document.getElementById("max-price");
+    const label = document.getElementById("min-price-display");
 
-    const value = control.value != 1500 ? control.value : "";
-    productService.addMaxPriceFilter(value)
-    productService.search();
+    let minVal = Number(control.value);
+    const maxVal = maxSlider ? Number(maxSlider.value) : Number(control.max);
 
+    if (minVal > maxVal) {
+        minVal = maxVal;
+        control.value = minVal;
+    }
+
+    label.innerText = minVal;
+    productService.addMinPriceFilter(minVal > 0 ? minVal : "");
+    schedulePriceSearch();
 }
 
-function closeError(control)
-{
-    setTimeout(() => {
-        control.click();
-    },3000);
+function setMaxPrice(control) {
+    const minSlider = document.getElementById("min-price");
+    const label = document.getElementById("max-price-display");
+
+    let maxVal = Number(control.value);
+    const minVal = minSlider ? Number(minSlider.value) : 0;
+    const sliderMax = Number(control.max);
+
+    if (maxVal < minVal) {
+        maxVal = minVal;
+        control.value = maxVal;
+    }
+
+    label.innerText = maxVal;
+    productService.addMaxPriceFilter(maxVal < sliderMax ? maxVal : "");
+    schedulePriceSearch();
 }
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        hideModalForm();
+    }
+});
 
 document.addEventListener('DOMContentLoaded', () => {
+    userService.setHeaderLogin()
+        .then(() => {
+            if (userService.isLoggedIn()) {
+                return cartService.loadCart();
+            }
+        });
 
     loadHome();
 });
