@@ -1,0 +1,59 @@
+<div class="filter-box">
+    &nbsp;
+</div>
+<div id="content" class="content-form">
+    <div class="receipt-card">
+        <div class="receipt-header">
+            <h1>Order Confirmed</h1>
+            <span class="receipt-id">Order #{{orderId}}</span>
+        </div>
+
+        <div class="receipt-meta">
+            <div><strong>Date:</strong> {{formattedDate}}</div>
+            <div><strong>Shipping Address:</strong> {{shippingAddress}}</div>
+        </div>
+
+        <table class="table receipt-table mt-3">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Unit Price</th>
+                    <th>Qty</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#lineItems}}
+                <tr>
+                    <td>{{productName}}</td>
+                    <td>{{formattedUnitPrice}}</td>
+                    <td>{{quantity}}</td>
+                    <td>{{formattedLineTotal}}</td>
+                </tr>
+                {{/lineItems}}
+            </tbody>
+        </table>
+
+        <div class="receipt-totals">
+            <div class="receipt-total-row">
+                <span>Items Subtotal</span>
+                <span>{{formattedSubtotal}}</span>
+            </div>
+            {{#hasFee}}
+            <div class="receipt-total-row">
+                <span>{{feeLabel}}</span>
+                <span>{{formattedFee}}</span>
+            </div>
+            {{/hasFee}}
+            <div class="receipt-total-row receipt-grand-total">
+                <span>Order Total</span>
+                <span>{{formattedTotal}}</span>
+            </div>
+        </div>
+
+        <div class="receipt-actions mt-4">
+            <button class="btn btn-primary" onclick="showOrders()">View Orders</button>
+            <button class="btn btn-secondary" onclick="loadHome()">Continue Shopping</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,40 @@
+<div class="filter-box">
+    &nbsp;
+</div>
+<div id="content" class="content-form">
+    <div class="cart-header">
+        <h1>Orders</h1>
+        <button class="btn btn-secondary" onclick="loadHome()">Back to Catalog</button>
+    </div>
+
+    {{#noOrders}}
+    <div class="mt-4">
+        <p>You have no orders yet.</p>
+        <button class="btn btn-primary" onclick="loadHome()">Continue Shopping</button>
+    </div>
+    {{/noOrders}}
+
+    {{#hasOrders}}
+    <div class="orders-list mt-3">
+        {{#orders}}
+        <div class="order-card">
+            <div class="order-card-header">
+                <div>
+                    <strong>Order #{{orderId}}</strong>
+                    <div class="order-meta">{{formattedDate}}</div>
+                </div>
+                <div class="order-total">{{formattedTotal}}</div>
+            </div>
+            <div class="order-card-body">
+                <div>Items: {{itemCount}}</div>
+                <div>Ship to: {{shippingAddress}}</div>
+            </div>
+            <div class="order-card-actions">
+                <button class="btn btn-sm btn-outline-primary" data-order-id="{{orderId}}"
+                    onclick="showOrderDetail(this.dataset.orderId)">View Details</button>
+            </div>
+        </div>
+        {{/orders}}
+    </div>
+    {{/hasOrders}}
+</div>

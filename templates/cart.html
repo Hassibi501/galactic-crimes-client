@@ -1,16 +1,33 @@
-
 <div class="filter-box">
   &nbsp;
-
 </div>
 <div id="content" class="content-form">
   <div class="cart-header">
     <h1>Cart</h1>
-    <button class="btn btn-danger" onclick="clearCart()">Clear</button>
+    <button id="clear-cart-btn" class="btn btn-outline-danger" onclick="clearCart()">Clear Cart</button>
   </div>
-<div id="cart-item-list">
+
+  <div id="cart-error" class="alert alert-danger d-none mt-3" role="alert"></div>
+
+  <div id="cart-empty" class="d-none mt-4">
+    <p>Your cart is empty.</p>
+    <button class="btn btn-primary" onclick="loadHome()">Continue Shopping</button>
+  </div>
+
+  <div id="cart-item-list"></div>
+
+  <div id="cart-summary" class="cart-summary d-none mt-4">
+    <div class="cart-summary-row">
+      <span>Items:</span>
+      <strong id="cart-summary-count">0</strong>
+    </div>
+    <div class="cart-summary-row">
+      <span>Subtotal:</span>
+      <strong id="cart-summary-subtotal">$0.00</strong>
+    </div>
+    <div class="cart-summary-actions mt-3">
+      <button class="btn btn-secondary" onclick="loadHome()">Continue Shopping</button>
+      <button id="checkout-btn" class="btn btn-success" onclick="checkoutOrder()">Checkout</button>
+    </div>
+  </div>
 </div>
-
-</div>
-
-
