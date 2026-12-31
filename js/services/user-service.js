@@ -1,138 +1,145 @@
 let userService;
 
 class UserService {
-    currentUser = {};
+  currentUser = {};
 
-    constructor() {
-        this.loadUser();
+  constructor() {
+    this.loadUser();
+  }
+
+  getHeader() {
+    if (this.currentUser.token) {
+      return {
+        Authorization: `Bearer ${this.currentUser.token}`,
+      };
     }
 
-    getHeader() {
-        if (this.currentUser.token) {
-            return {
-                'Authorization': `Bearer ${this.currentUser.token}`
-            };
-        }
+    return {};
+  }
 
-        return {};
+  saveUser(user) {
+    this.currentUser = {
+      token: user.token,
+      userId: user.user.id,
+      username: user.user.username,
+      role: user.user.authorities[0].name,
+    };
+    localStorage.setItem("user", JSON.stringify(this.currentUser));
+  }
+
+  loadUser() {
+    const user = localStorage.getItem("user");
+    if (user) {
+      this.currentUser = JSON.parse(user);
+      if (this.currentUser && this.currentUser.token) {
+        axios.defaults.headers.common["Authorization"] =
+          `Bearer ${this.currentUser.token}`;
+      }
+    }
+  }
+
+  getHeaders() {
+    const headers = {
+      "Content-Type": "application/json",
+    };
+
+    if (this.currentUser.token) {
+      headers.Authorization = `Bearer ${this.currentUser.token}`;
     }
 
-    saveUser(user) {
-        this.currentUser = {
-            token: user.token,
-            userId: user.user.id,
-            username: user.user.username,
-            role: user.user.authorities[0].name
-        };
-        localStorage.setItem('user', JSON.stringify(this.currentUser));
-    }
+    return headers;
+  }
 
-    loadUser() {
-        const user = localStorage.getItem('user');
-        if (user) {
-            this.currentUser = JSON.parse(user);
-            if (this.currentUser && this.currentUser.token) {
-                axios.defaults.headers.common['Authorization'] = `Bearer ${this.currentUser.token}`;
-            }
-        }
-    }
+  getUserName() {
+    return this.isLoggedIn() ? this.currentUser.username : "";
+  }
 
-    getHeaders() {
-        const headers = {
-            'Content-Type': 'application/json'
-        };
+  isLoggedIn() {
+    return this.currentUser.token !== undefined;
+  }
 
-        if (this.currentUser.token) {
-            headers.Authorization = `Bearer ${this.currentUser.token}`;
-        }
+  getCurrentUser() {
+    return this.currentUser;
+  }
 
-        return headers;
-    }
+  setHeaderLogin() {
+    const theme =
+      typeof getActiveTheme === "function" ? getActiveTheme() : null;
+    const user = {
+      username: this.getUserName(),
+      loggedin: this.isLoggedIn(),
+      loggedout: !this.isLoggedIn(),
+      logoPath: theme ? theme.logoPath : "./images/logo.svg",
+      logoAlt: theme ? theme.logoAlt : "Storefront logo",
+    };
 
-    getUserName() {
-        return this.isLoggedIn() ? this.currentUser.username : '';
-    }
+    return templateBuilder.build("header", user, "header-user").then(() => {
+      if (this.isLoggedIn() && cartService) {
+        cartService.updateCartDisplay();
+      }
+    });
+  }
 
-    isLoggedIn() {
-        return this.currentUser.token !== undefined;
-    }
+  register(username, password, confirm) {
+    const url = `${config.baseUrl}/register`;
+    const register = {
+      username: username,
+      password: password,
+      confirmPassword: confirm,
+      role: "USER",
+    };
 
-    getCurrentUser() {
-        return this.currentUser;
-    }
-
-    setHeaderLogin() {
-        const user = {
-            username: this.getUserName(),
-            loggedin: this.isLoggedIn(),
-            loggedout: !this.isLoggedIn()
-        };
-
-        return templateBuilder.build('header', user, 'header-user')
-            .then(() => {
-                if (this.isLoggedIn() && cartService) {
-                    cartService.updateCartDisplay();
-                }
-            });
-    }
-
-    register(username, password, confirm) {
-        const url = `${config.baseUrl}/register`;
-        const register = {
-            username: username,
-            password: password,
-            confirmPassword: confirm,
-            role: 'USER'
-        };
-
-        return axios.post(url, register)
-            .then(response => {
-                console.log(response.data);
-            })
-            .catch(error => {
-                const data = {
-                    error: "User registration failed."
-                };
-
-                templateBuilder.append("error", data, "errors");
-            });
-    }
-
-    login(username, password) {
-        const url = `${config.baseUrl}/login`;
-        const login = {
-            username: username,
-            password: password
+    return axios
+      .post(url, register)
+      .then((response) => {
+        console.log(response.data);
+      })
+      .catch((error) => {
+        const data = {
+          error: "User registration failed.",
         };
 
-        return axios.post(url, login)
-            .then(response => {
-                this.saveUser(response.data);
-                axios.defaults.headers.common['Authorization'] = `Bearer ${this.currentUser.token}`;
+        templateBuilder.append("error", data, "errors");
+      });
+  }
 
-                return this.setHeaderLogin().then(() => {
-                    productService.enableButtons();
-                    return cartService.loadCart();
-                });
-            })
-            .catch(error => {
-                throw error;
-            });
-    }
+  login(username, password) {
+    const url = `${config.baseUrl}/login`;
+    const login = {
+      username: username,
+      password: password,
+    };
 
-    logout() {
-        localStorage.removeItem('user');
-        delete axios.defaults.headers.common['Authorization'];
-        this.currentUser = {};
-
-        if (cartService) {
-            cartService.resetCart();
-        }
+    return axios
+      .post(url, login)
+      .then((response) => {
+        this.saveUser(response.data);
+        axios.defaults.headers.common["Authorization"] =
+          `Bearer ${this.currentUser.token}`;
 
         return this.setHeaderLogin().then(() => {
-            loadHome();
+          productService.enableButtons();
+          return cartService.loadCart();
         });
+      })
+      .catch((error) => {
+        throw error;
+      });
+  }
+
+  logout() {
+    localStorage.removeItem("user");
+    delete axios.defaults.headers.common["Authorization"];
+    this.currentUser = {};
+
+    if (cartService) {
+      cartService.resetCart();
     }
+
+    return this.setHeaderLogin().then(() => {
+      loadHome();
+    });
+  }
 }
 
 userService = new UserService();
