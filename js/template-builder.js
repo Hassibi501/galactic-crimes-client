@@ -1,69 +1,62 @@
 let templateBuilder = {};
 
-class TemplateBuilder
-{
-    build(templateName, value, target, callback)
-    {
-        axios.get(`templates/${templateName}.html`)
+class TemplateBuilder {
+    build(templateName, value, target, callback) {
+        return axios.get(`./templates/${templateName}.html`)
             .then(response => {
-                try
-                {
-                    const template = response.data;
-                    const html = Mustache.render(template, value);
-                    document.getElementById(target).innerHTML = html;
+                const template = response.data;
+                const html = Mustache.render(template, value);
+                const container = document.getElementById(target);
 
-                    if(callback) callback();
+                if (container) {
+                    container.innerHTML = html;
                 }
-                catch(e)
-                {
-                    console.log(e);
+
+                if (callback) callback();
+            })
+            .catch(error => {
+                console.error(`Failed to build template "${templateName}":`, error);
+            });
+    }
+
+    clear(target) {
+        const container = document.getElementById(target);
+        if (container) {
+            container.innerHTML = "";
+        }
+    }
+
+    append(templateName, value, target) {
+        return axios.get(`./templates/${templateName}.html`)
+            .then(response => {
+                const template = response.data;
+                const html = Mustache.render(template, value);
+
+                const element = this.createElementFromHTML(html);
+                const parent = document.getElementById(target);
+
+                if (!parent || !element) return;
+
+                parent.appendChild(element);
+
+                if (target === "errors") {
+                    setTimeout(() => {
+                        if (element.isConnected) {
+                            element.remove();
+                        }
+                    }, 3000);
                 }
             })
+            .catch(error => {
+                console.error(`Failed to append template "${templateName}":`, error);
+            });
     }
 
-    clear(target)
-    {
-        document.getElementById(target).innerHTML = "";
-    }
-
-    append(templateName, value, target)
-    {
-        axios.get(`templates/${templateName}.html`)
-             .then(response => {
-                 try
-                 {
-                     const template = response.data;
-                     const html = Mustache.render(template, value);
-
-                     const element = this.createElementFromHTML(html);
-                     const parent = document.getElementById(target);
-                     parent.appendChild(element);
-
-                     if(target == "errors")
-                     {
-                         setTimeout(() => {
-                             parent.removeChild(element);
-                         }, 3000);
-                     }
-                 }
-                 catch(e)
-                 {
-                     console.log(e);
-                 }
-             })
-    }
-
-    createElementFromHTML(htmlString)
-    {
+    createElementFromHTML(htmlString) {
         const div = document.createElement('div');
         div.innerHTML = htmlString.trim();
-
-        // Change this to div.childNodes to support multiple top-level nodes.
-        return div.firstChild;
+        return div.firstElementChild;
     }
-
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    templateBuilder = new TemplateBuilder();
-});
+templateBuilder = new TemplateBuilder();
