@@ -175,6 +175,7 @@ class ShoppingCartService {
     const img = document.createElement("img");
     img.src = productService.resolveImageUrl(item.product.imageUrl);
     img.alt = item.product.name;
+    img.title = "Click to enlarge";
     img.addEventListener("click", () => {
       showImageDetailForm(item.product.name, img.src);
     });
@@ -245,7 +246,7 @@ class ShoppingCartService {
 
     const lineTotalDiv = document.createElement("div");
     lineTotalDiv.classList.add("cart-line-total");
-    lineTotalDiv.innerText = `Line Total: ${this.formatAmount(item.lineTotal)}`;
+    lineTotalDiv.innerText = this.formatAmount(item.lineTotal);
     controlsDiv.appendChild(lineTotalDiv);
 
     outerDiv.appendChild(controlsDiv);

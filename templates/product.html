@@ -3,8 +3,11 @@
   <div>
     <h4>{{name}}</h4>
     <div class="photo">
-      <img src="./images/products/{{imageUrl}}" alt="Product photo" data-product-id="{{productId}}"
-        onclick="showProductImage(this.dataset.productId)">
+      <div class="thumb-wrap" data-product-id="{{productId}}" onclick="showProductImage(this.dataset.productId)"
+        title="Click to enlarge">
+        <img src="./images/products/{{imageUrl}}" alt="Product photo">
+        <span class="zoom-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+      </div>
       <div class="price-stock">
         <h4 class="price">{{formattedPrice}}</h4>
         <div class="stock-status {{stockClass}}">{{stockLabel}}</div>

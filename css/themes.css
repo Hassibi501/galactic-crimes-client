@@ -1,0 +1,103 @@
+:root,
+[data-theme="easyshop"] {
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --bg-page: #f5f6f8;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #eef1f5;
+  --bg-header: #ffffff;
+  --bg-input: #ffffff;
+  --bg-modal-backdrop: rgba(15, 23, 42, 0.55);
+
+  --border-subtle: #dde2e8;
+  --border-strong: #c5cdd6;
+  --border-hover-card: #aeb8c4;
+
+  --text-primary: #171b21;
+  --text-secondary: #4d5765;
+  --text-muted: #687382;
+
+  --accent-primary: #9a4b25;
+  --accent-primary-hover: #7f3c1c;
+  --accent-primary-text: #ffffff;
+  --focus-ring: rgba(154, 75, 37, 0.2);
+
+  --price-color: #9a4b25;
+  --status-in-stock: #1e6f43;
+  --status-out-stock: #b42318;
+
+  --danger-color: #b42318;
+  --danger-hover: #912018;
+  --danger-subtle-bg: #fef3f2;
+  --danger-border: #f3c2bf;
+  --danger-text: #912018;
+
+  --warning-subtle-bg: #fff8eb;
+  --warning-border: #f2d59b;
+  --warning-text: #7a4f01;
+
+  --success-subtle-bg: #edf7f1;
+  --success-border: #b6dec5;
+  --success-text: #185735;
+
+  --btn-secondary-bg: #eef1f5;
+  --btn-secondary-hover: #dfe5ec;
+  --btn-secondary-text: #1f2933;
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 12px 28px rgba(16, 24, 40, 0.14);
+  --hover-glow-accent: none;
+  --hover-glow-danger: none;
+}
+
+[data-theme="jabba"] {
+  --bg-page: #0e1014;
+  --bg-surface: #161920;
+  --bg-surface-subtle: #1e232d;
+  --bg-header: #12151b;
+  --bg-input: #111419;
+  --bg-modal-backdrop: rgba(5, 7, 10, 0.78);
+
+  --border-subtle: #262b36;
+  --border-strong: #363e4d;
+  --border-hover-card: rgba(212, 155, 58, 0.58);
+
+  --text-primary: #eeeae2;
+  --text-secondary: #a6adb9;
+  --text-muted: #7f8896;
+
+  --accent-primary: #d49b3a;
+  --accent-primary-hover: #e1aa4c;
+  --accent-primary-text: #12100a;
+  --focus-ring: rgba(212, 155, 58, 0.24);
+
+  --price-color: #e4b560;
+  --status-in-stock: #65b887;
+  --status-out-stock: #dc7272;
+
+  --danger-color: #b54545;
+  --danger-hover: #9c3838;
+  --danger-subtle-bg: #291719;
+  --danger-border: #5a2b2f;
+  --danger-text: #f0b6b6;
+
+  --warning-subtle-bg: #272014;
+  --warning-border: #5c4922;
+  --warning-text: #ebd39a;
+
+  --success-subtle-bg: #15261e;
+  --success-border: #2a543f;
+  --success-text: #a5dfc0;
+
+  --btn-secondary-bg: #222732;
+  --btn-secondary-hover: #2c3342;
+  --btn-secondary-text: #e4e7ec;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.55);
+  --hover-glow-accent:
+    0 0 0 1px rgba(212, 155, 58, 0.28), 0 0 16px rgba(212, 155, 58, 0.16);
+  --hover-glow-danger:
+    0 0 0 1px rgba(181, 69, 69, 0.42), 0 0 14px rgba(181, 69, 69, 0.22);
+}

@@ -1,0 +1,9 @@
+<svg viewBox="0 0 296 40" width="296" height="40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Galactic Crimes On Us">
+  <g fill="none" stroke="#d49b3a" stroke-width="2">
+    <polygon points="16,4 28,11 28,29 16,36 4,29 4,11" />
+    <polygon points="16,11 22,14.5 22,25.5 16,29 10,25.5 10,14.5" fill="#d49b3a" stroke="none" />
+  </g>
+  <text x="40" y="26" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" letter-spacing="-0.2">
+    <tspan fill="#f2f0eb" font-weight="700">Galactic Crimes </tspan><tspan fill="#d49b3a" font-weight="600">On Us</tspan>
+  </text>
+</svg>

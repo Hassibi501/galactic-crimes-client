@@ -1,28 +1,32 @@
 {{#loggedin}}
-<div id="links">
-  <img src="./images/logo.svg" alt="Storefront logo">
-  <a href="#" onclick="event.preventDefault(); loadHome();">Home</a>
-  <a href="#" onclick="event.preventDefault(); showOrders();">Orders</a>
-  <a href="#" onclick="event.preventDefault(); editProfile();">Profile</a>
-  <a href="#" onclick="event.preventDefault(); showCart();">Cart</a>
+<div id="links" class="header-nav">
+  <img class="brand-logo" src="{{logoPath}}" alt="{{logoAlt}}" onclick="loadHome()">
+  <nav class="nav-links" aria-label="Storefront navigation">
+    <a href="#" onclick="event.preventDefault(); loadHome();">Catalog</a>
+    <a href="#" onclick="event.preventDefault(); showOrders();">Orders</a>
+    <a href="#" onclick="event.preventDefault(); editProfile();">Profile</a>
+    <a href="#" onclick="event.preventDefault(); showCart();">Cart</a>
+  </nav>
 </div>
 
-<div>
-  Welcome&nbsp;<span style="font-weight: bold">{{username}}</span>&nbsp;|&nbsp;<a href="#"
-    onclick="event.preventDefault(); userService.logout();">Sign Out</a>
-  <div class="cart" onclick="showCart()">
+<div class="header-actions">
+  <span class="header-user-name">{{username}}</span>
+  <a href="#" class="header-auth-link" onclick="event.preventDefault(); userService.logout();">Sign Out</a>
+  <button type="button" class="cart" onclick="showCart()" aria-label="Open Cart">
     <i class="fa-solid fa-cart-shopping"></i>
-    <div id="cart-items">0</div>
-  </div>
+    <span id="cart-items">0</span>
+  </button>
 </div>
 {{/loggedin}}
 {{#loggedout}}
-<div id="links">
-  <img src="./images/logo.svg" alt="Storefront logo">
-  <a href="#" onclick="event.preventDefault(); loadHome();">Home</a>
+<div id="links" class="header-nav">
+  <img class="brand-logo" src="{{logoPath}}" alt="{{logoAlt}}" onclick="loadHome()">
+  <nav class="nav-links" aria-label="Storefront navigation">
+    <a href="#" onclick="event.preventDefault(); loadHome();">Catalog</a>
+  </nav>
 </div>
 
-<div>
-  <a href="#" onclick="event.preventDefault(); showLoginForm();">Sign In</a>
+<div class="header-actions">
+  <a href="#" class="btn btn-primary btn-sm" onclick="event.preventDefault(); showLoginForm();">Sign In</a>
 </div>
 {{/loggedout}}

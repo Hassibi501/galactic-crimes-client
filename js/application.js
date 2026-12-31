@@ -151,7 +151,10 @@ function setMinPrice(control) {
     control.value = minVal;
   }
 
-  label.innerText = minVal;
+  label.innerText =
+    typeof formatCurrency === "function"
+      ? formatCurrency(minVal)
+      : `$${minVal}`;
   productService.addMinPriceFilter(minVal > 0 ? minVal : "");
   schedulePriceSearch();
 }
@@ -169,7 +172,10 @@ function setMaxPrice(control) {
     control.value = maxVal;
   }
 
-  label.innerText = maxVal;
+  label.innerText =
+    typeof formatCurrency === "function"
+      ? formatCurrency(maxVal)
+      : `$${maxVal}`;
   productService.addMaxPriceFilter(maxVal < sliderMax ? maxVal : "");
   schedulePriceSearch();
 }
